@@ -1,0 +1,15 @@
+<%- include('layout', { body: `
+    <div class="home-container">
+        <div class="total-card">
+            <h2>Total Spent</h2>
+            <div class="total-amount">$${totalSpent.toFixed(2)}</div>
+        </div>
+        <div class="button-group">
+            <a href="/add-expense" class="btn btn-primary">➕ Add Expense</a>
+            <a href="/view-expenses" class="btn btn-secondary">📋 View All Expenses</a>
+        </div>
+        <div class="tip">
+            <p>💡 Tip: Small savings add up! Track every expense to stay in control.</p>
+        </div>
+    </div>
+` }) %>

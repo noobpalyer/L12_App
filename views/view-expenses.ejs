@@ -1,0 +1,40 @@
+<%- include('layout', { body: `
+    <div class="expenses-container">
+        <div class="summary-card">
+            <h2>Expense Summary</h2>
+            <div class="total-spent">Total: $${totalSpent.toFixed(2)}</div>
+            <div class="expense-count">${expenses.length} expense(s)</div>
+        </div>
+        <% if (expenses.length === 0) { %>
+            <div class="empty-state">
+                <p>📭 No expenses added yet.</p>
+                <a href="/add-expense" class="btn btn-primary">Add Your First Expense</a>
+            </div>
+        <% } else { %>
+            <div class="expense-list">
+                <div class="list-header">
+                    <span>Description</span>
+                    <span>Category</span>
+                    <span>Amount</span>
+                    <span>Action</span>
+                </div>
+                <% for (var i = 0; i < expenses.length; i++) { %>
+                    <div class="expense-item">
+                        <span class="description"><%= expenses[i].description %></span>
+                        <span class="category"><%= expenses[i].category %></span>
+                        <span class="amount">$${expenses[i].amount.toFixed(2)}</span>
+                        <span class="action">
+                            <form action="/delete-expense/<%= expenses[i].id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn-delete" onclick="return confirm('Delete this expense?')">🗑️ Delete</button>
+                            </form>
+                        </span>
+                    </div>
+                <% } %>
+            </div>
+            <div class="button-group">
+                <a href="/add-expense" class="btn btn-primary">➕ Add More</a>
+                <a href="/" class="btn btn-secondary">🏠 Back to Home</a>
+            </div>
+        <% } %>
+    </div>
+` }) %>
